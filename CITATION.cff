@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this model, please cite it as below."
+title: "Nordic-32 2045 EP dynamic model in DIgSILENT PowerFactory"
+type: dataset
+authors:
+  - family-names: Mandal
+    given-names: Simran
+    affiliation: "KTH Royal Institute of Technology"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"   # add your ORCID here if you have one
+version: "1.0"
+date-released: "2026-11-10"
+license: CC-BY-4.0   # change if Peter Haigh's model uses a different licence
+repository-code: "https://github.com/YOUR-USERNAME/YOUR-REPOSITORY"   # replace
+keywords:
+  - Nordic-32
+  - TR-19
+  - PowerFactory
+  - small modular reactors
+  - power system stability
+  - wind power
+abstract: >-
+  A 2045 operating point of the IEEE PES TR-19 Nordic test system, based on the
+  EP scenario of Svenska kraftnät's long-term market analysis 2024, with
+  detailed generator, transformer and wind (WECC Type 4) models, built on
+  Peter Haigh's modified Nordic-32 model. Used to study how replacing new-build
+  nuclear with wind affects frequency, rotor-angle and voltage stability.
