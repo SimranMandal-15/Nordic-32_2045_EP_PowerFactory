@@ -1,19 +1,8 @@
-# Nordic-32 2045 EP – Dynamic Model in DIgSILENT PowerFactory
+# Nordic-32 2045 EP PowerFactory Model
 
-<!-- TODO: add Zenodo DOI badge here once the release is archived -->
+This project provides a DIgSILENT PowerFactory 2026 model of a constructed 2045 Swedish operating point based on the IEEE PES TR-19 Nordic-32 benchmark and Svenska kraftnät’s *Elektrifiering planerbart* (EP) scenario. It compares frequency, rotor-angle and short-term voltage responses, N-1 security, and short-circuit levels as planned nuclear projects are removed and their output is replaced with wind generation.
 
-A 2045 operating point of the IEEE PES TR-19 Nordic test system ("Nordic-32"), built in
-DIgSILENT PowerFactory 2026. It is used to study how successively removing planned nuclear
-projects (large reactors and SMRs) and replacing their output with wind generation affects
-frequency, rotor-angle and voltage stability, N-1 security and short-circuit levels in a
-future Swedish power system with high demand and high wind penetration.
-
-The model accompanies the paper:
-
-> S. Mandal, R. Rajon, J. K. Nøland and L. Bertling Tjernberg, "<!-- TODO: final paper title -->",
-> submitted to IEEE PES General Meeting 2027.
-
----
+**Start here:** Get the project export from the [v1.0 release archive](https://github.com/SimranMandal-15/Nordic-32_2045_EP_PowerFactory/releases/tag/v1.0), then follow the [PowerFactory workflow](#powerfactory-workflow). The [model assumptions](#operating-point), [case mapping](#cases), and [changes from the base model](#change-log-relative-to-haighs-model) are documented below.
 
 ## Credit and origin
 
@@ -43,18 +32,18 @@ All changes relative to Haigh's model are listed in the [change log](#change-log
 
 | File | Content |
 |---|---|
-| `<!-- TODO: file name -->.pfd` | PowerFactory project (exported without results) |
+| [`Nordic_Mandal 2045 Swedish EP Scenario.pfd`](Nordic_Mandal%202045%20Swedish%20EP%20Scenario.pfd) | PowerFactory project (exported without results) |
 | `README.md` | this description |
 | `CITATION.cff` | citation information |
 | `LICENSE` | licence |
-<!-- optional: add the Python plotting scripts (plot_results.py, plot_metrics.py, plot_scl_bars.py, nuclear_map.py) in a scripts/ folder and list them here -->
 
-## How to use
+## PowerFactory workflow
 
-1. PowerFactory → **File → Import → Data (\*.pfd)** → select the `.pfd` file.
-2. Activate the project and the study case.
-3. Activate the **operation scenario** of the case you want (see [Cases](#cases)).
-4. Run a load flow, then the RMS simulation with the event folder of interest (E1, E2 or E3).
+1. Import the project in PowerFactory 2026 using **File → Import → Data (*.pfd)**. Activate the imported project and its study case.
+2. Select the operation scenario for the desired case using the [C1–C6 mapping](#cases). Start with C1 (`Z100`) to check the base operating point.
+3. Run the AC load flow with generator reactive-power limits enabled. Check transmission bus voltages, branch loading and the slack exchange against the [C1 validation notes](#validation-case-c1).
+4. Initialise the RMS simulation and run the 200 s disturbance-free check. Then select the E1, E2 or E3 event folder and follow the timing in [Disturbances and analyses](#disturbances-and-analyses).
+5. Export the recorded signals and document the active scenario and event settings. Run the branch-outage screening and IEC 60909 short-circuit calculation separately from the RMS simulations.
 
 ---
 
@@ -133,7 +122,7 @@ the same in all cases.
 
 E_kin = kinetic energy of all online synchronous machines. Lost output = 90 % of the removed rating.
 
-\* C6 is an additional sensitivity case and is **not** part of the paper. In C6 the SE3+SE4 wind
+\* C6 is an additional sensitivity case beyond the C1–C5 comparison. In C6 the SE3+SE4 wind
 units are full (95 %), so 0.57 GW of the replacement goes to SE2.
 
 <!-- TODO: if the "northern replacement" variant (scenarios N100, N2–N5) is also published, describe it here -->
@@ -168,7 +157,7 @@ units are full (95 %), so 0.57 GW of the replacement goes to SE2.
 | N-1 | All 93 single branch outages (AC load flow); loading ≤ 150 % short-term limit; outages of elements that model several parallel circuits treated as exceptional contingencies (SO GL) | – |
 | SCL | IEC 60909 maximum three-phase short-circuit power (c = 1.1) at the nuclear buses | – |
 
-**Metrics used in the paper:** frequency nadir and steady-state frequency (exponential fit for
+**Metrics for comparing the cases:** frequency nadir and steady-state frequency (exponential fit for
 t ≥ 60 s) at the central bus 4044; RoCoF averaged over 500 ms at bus 4044 and at bus 4051 of the
 tripped unit; CCT for E2; rotor angle of Ringhals relative to Forsmark; SCL at the nuclear buses.
 
@@ -293,7 +282,6 @@ If you use this model, please cite the repository (see `CITATION.cff`):
 ```
 
 <!-- TODO: replace the url with the Zenodo DOI once the release is archived -->
-<!-- TODO: add BibTeX of the GM 2027 paper once published -->
 
 ## Acknowledgements
 
